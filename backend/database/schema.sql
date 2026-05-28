@@ -86,12 +86,14 @@ CREATE TABLE reviews (
     id INT AUTO_INCREMENT PRIMARY KEY,
     reviewer_id INT NOT NULL,
     reviewed_user_id INT NOT NULL,
+    order_id INT NOT NULL,
     rating INT NOT NULL CHECK (rating >= 1 AND rating <= 5),
     review_text TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (reviewer_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (reviewed_user_id) REFERENCES users(id) ON DELETE CASCADE,
-    UNIQUE KEY unique_reviewer_reviewed (reviewer_id, reviewed_user_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_reviewer_order (reviewer_id, order_id),
     INDEX idx_reviewed_user (reviewed_user_id),
     INDEX idx_rating (rating)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
