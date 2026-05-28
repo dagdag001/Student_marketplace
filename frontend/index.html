@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Campus Market</title>
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('campus-market-theme');
+                var theme = stored === 'dark' || stored === 'light'
+                    ? stored
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html">Campus Market</a>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="../backend/auth/login.php">Login</a></li>
+            <li><a href="../backend/auth/register.php">Register</a></li>
+            <li class="nav-action">
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label="Toggle dark mode"
+                    title="Toggle dark mode"
+                >☾</button>
+            </li>
+        </ul>
+    </nav>
+    <main class="container">
+        <div class="home-container">
+            <div id="alertContainer"></div>
+
+            <div class="search-filter-bar">
+                <div class="search-field">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Search products..."
+                        aria-label="Search products"
+                    >
+                </div>
+                <div class="filter-actions">
+                    <select id="categoryFilter" class="category-select" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                        <option value="Books">Books</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Notes">Notes</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                    <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                        <option value="date_desc">Newest First</option>
+                        <option value="date_asc">Oldest First</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="name_asc">Name: A to Z</option>
+                        <option value="name_desc">Name: Z to A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <p>Loading products...</p>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+            </div>
+
+            <div class="no-products hidden" id="noProductsMessage">
+                <p>No products listed yet. Be the first to <a href="../backend/products/add.php">sell something</a>!</p>
+            </div>
+
+            <div class="no-products hidden" id="noResultsMessage">
+                <p>No products found matching your search.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Campus Market. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/home-api.js"></script>
+    <script src="../backend/assets/js/theme.js"></script>
+</body>
+</html>
